@@ -2,11 +2,17 @@ import pyaudio
 import numpy as np
 import pygame
 import sys
-import random
 
-# -----------------------------
+# TODO:
+'''
+- Add Sensitivity Adjustment
+- Add secret button for dancing gif
+- Add different visualizers
+- Add ability to change colors
+
+
+'''
 # Audio Setup
-# -----------------------------
 CHUNK = 1024
 FORMAT = pyaudio.paInt16
 CHANNELS = 1
@@ -19,9 +25,7 @@ stream = p.open(format=FORMAT,
                 input=True,
                 frames_per_buffer=CHUNK)
 
-# -----------------------------
 # Pygame Setup
-# -----------------------------
 pygame.init()
 WIDTH, HEIGHT = 500, 200
 screen_width, screen_height = 1100, 500
@@ -40,8 +44,8 @@ frame = pygame.image.load("stereo_frame.png").convert_alpha()
 frame = pygame.transform.scale(frame, (screen_width, screen_height))
 
 # Visualizer offset (adjust these to position the visualizer inside your frame)
-VISUALIZER_OFFSET_X = 300  # Adjust based on your frame's inner area
-VISUALIZER_OFFSET_Y = 150  # Adjust based on your frame's inner area
+VISUALIZER_OFFSET_X = 300
+VISUALIZER_OFFSET_Y = 150
 
 # Colors
 BG_COLOR = np.array([5, 10, 20])
@@ -69,10 +73,7 @@ def analyze_audio(data):
     freq = np.abs(fft[:len(fft) // 2])
     return freq
 
-
-# -----------------------------
 # Drawing Functions
-# -----------------------------
 def draw_equalizer(freq):
     global smoothed_heights
 
@@ -116,10 +117,7 @@ def draw_equalizer(freq):
             color = tuple(color.astype(int))
             pygame.draw.rect(screen, color, rect)
 
-
-# -----------------------------
 # Main Loop
-# -----------------------------
 
 try:
     while True:

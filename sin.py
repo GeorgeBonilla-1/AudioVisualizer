@@ -2,6 +2,7 @@ import pygame
 import math
 import pyaudio
 
+# Wanted to use this sine wave to be a different visualizer
 width = 500
 height = 500
 
@@ -37,7 +38,7 @@ def draw_sine_wave(amp):
     points = []
     if amp > 10:
         for x in range(width):
-            y = height / 2 + int(amp * math.sin(x * 0.1))
+            y = height / 2 + int(amp * math.sin(x * 0.02))
             points.append((x, y))
     else:
         points.append((0, height/2))

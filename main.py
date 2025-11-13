@@ -4,7 +4,7 @@ import pygame
 import sys
 import random
 import math
-
+# First version rough draft will delete soon
 # -----------------------------
 # Audio Setup
 # -----------------------------
